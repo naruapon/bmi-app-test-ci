@@ -23,3 +23,11 @@ jobs:
 
       - name: Run Jest Tests
         run: npm test 
+      - name: Upload Test Report
+        # ใช้ 'always()' เพื่อให้อัปโหลดไฟล์แม้ว่า Test จะพัง (Failed) ก็ตาม
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jest-test-report
+          path: coverage/ # หรือ path ที่เก็บไฟล์ report ของคุณ (เช่น junit.xml)
+          retention-days: 5 # เก็บไฟล์ไว้ 5 วัน
